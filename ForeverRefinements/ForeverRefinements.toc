@@ -1,0 +1,85 @@
+## Interface: 16001
+## AllowLoadGameType: camelot
+## Title: Forever Refinements
+## Notes: Forever Refinements for EllesmereUI: class kits, warnings and cues, range and swing helpers, pet tools and leveling helpers for every class.
+## Author: FHK
+## Version: 1.9.5
+## Dependencies: EllesmereUI
+## OptionalDeps: EllesmereUIActionBars, EllesmereUINameplates, EllesmereUIQoL, EllesmereUIUnitFrames, EllesmereUIBags, EllesmereUIResourceBars, EllesmereUICooldownManager, EllesmereUIRaidFrames, RXPGuides
+## SavedVariables: ForeverCompanionAccountDB
+## SavedVariablesPerCharacter: FHKEllesmereDB
+Bootstrap.lua
+ActionButtons.lua
+Profiles.lua
+AccountStore.lua
+CoreSharedCooldownSplit.lua
+HunterTalents.lua
+CoreProbe.lua
+RangeLogic.lua
+RangeBackend.lua
+WeaveTiming.lua
+CoreSwingClocks.lua
+RangeIntegration.lua
+AspectLogic.lua
+AspectBar.lua
+DamageTrail.lua
+CueFades.lua
+Companion.lua
+UnitRefinements.lua
+PetElements.lua
+PetFood.lua
+AmmoBuy.lua
+Restock.lua
+PetSummonGlow.lua
+ResourceRefinements.lua
+SwingCursor.lua
+SwingIntegration.lua
+Rarity.lua
+ActionBarLayout.lua
+CoreKeyLabels.lua
+Warnings.lua
+HunterWarnings.lua
+CorePetHealthCue.lua
+HunterPetHealthCue.lua
+CorePetCues.lua
+HunterCues.lua
+HunterAuras.lua
+HunterBeastTraining.lua
+HunterNextShot.lua
+LevelingQoL.lua
+CoreLootReminder.lua
+CoreResurrection.lua
+CoreProfessionCues.lua
+CoreQuestTracker.lua
+AutoTrain.lua
+TalentPlanner.lua
+ClassBuffs.lua
+ClassStock.lua
+ClassCues.lua
+ClassWarrior.lua
+ClassRogue.lua
+ClassPaladin.lua
+ClassShaman.lua
+ClassWarlock.lua
+ClassDruid.lua
+ClassTrainingData.lua
+RankNotifier.lua
+CdmLabels.lua
+XPText.lua
+PvpTimer.lua
+CorePlateAnchor.lua
+CoreNativeAuras.lua
+CoreEnemyAbilities.lua
+NameplateClassIcons.lua
+CorePlateAlert.lua
+CoreHostileAlert.lua
+CoreDangerAlert.lua
+AudioDeviceBroker.lua
+CoreRepFollow.lua
+ActionPressFeedback.lua
+CoreTargetQuestMark.lua
+ThemePresets.lua
+CoreElementOpacity.lua
+CoreLootValue.lua
+CoreLootHighlights.lua
+RefinementOptions.lua

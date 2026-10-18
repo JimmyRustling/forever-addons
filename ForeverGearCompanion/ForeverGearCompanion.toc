@@ -1,0 +1,36 @@
+## Interface: 16001
+## AllowLoadGameType: camelot
+## Title: Forever Gear Companion
+## Notes: Upgrade scores, quest reward choice and auto-equip for levelling on WoW Forever, with its own section in the EllesmereUI options. Adapted from AutoGear (CC BY-NC-SA 4.0).
+## Author: FHK (adapted from AutoGear by Synthetikaryote and BujuArena)
+## Version: 0.6.0
+## Dependencies: EllesmereUI
+## OptionalDeps: ForeverGear, AutoGear, EllesmereUIBags
+## SavedVariables: FHKGearDB
+## SavedVariablesPerCharacter: FHKGearCharDB
+## X-License: CC BY-NC-SA 4.0
+
+Safety.lua
+Data\Weights.lua
+Data\Procs.lua
+Data\Hunter.lua
+Data\Enchants.lua
+Weights.lua
+Effects.lua
+Items.lua
+Context.lua
+Engine.lua
+Equipment.lua
+HunterModel.lua
+Enchants.lua
+Core.lua
+Actions.lua
+Profiles.lua
+Markers.lua
+Notify.lua
+PlannerData.lua
+PlannerCandidates.lua
+PlannerSources.lua
+Planner.lua
+PlannerUI.lua
+Options.lua
