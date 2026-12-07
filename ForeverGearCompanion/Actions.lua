@@ -284,6 +284,16 @@ function A.Equip(job)
         if not called then Failed(tx);return false end
         if A.Acknowledge() then return true end
     end
+    -- Combat can close a pending bind prompt or prevent the player from accepting it.
+    -- Neither is a refusal. The combat-end handler retires this transaction without
+    -- charging a failure and runs a fresh equip pass.
+    local function CombatDeferred()
+        if transaction~=tx or not tx.awaitingBind then return false end
+        if tx.combatInterrupted or S.Yes(S.Read(InCombatLockdown)) then
+            tx.combatInterrupted=true;ns.Want('PLAYER_REGEN_ENABLED',true);return true
+        end
+        return false
+    end
     local function Timeout()
         if transaction~=tx then return end
         if tx.target==AMMO_SLOT then
@@ -310,8 +320,10 @@ function A.Equip(job)
         return tx.declined
     end
     Timer(2,function()
+        if transaction~=tx or CombatDeferred() then return end
         if transaction==tx and tx.awaitingBind and Declined() then Timeout()
         elseif transaction==tx and tx.awaitingBind then Timer(13,function()
+            if transaction~=tx or CombatDeferred() then return end
             -- Unanswered (review R4-9): withdraw the equip and its prompt, so the item never waits on the
             -- cursor for a stray click. One failure, not a decline. Gear accepted it and it is still up 13 s on:
             -- Forever ignored the accept, which is a block by another name (F6.BUG-BIND).
@@ -382,6 +394,7 @@ function A.Cancel()
 end
 function A.Refresh()
     local c=ns.Char()
+    ns.Want('PLAYER_REGEN_DISABLED',ns.Automating('autoEquip'))
     if not ns.Automating('autoEquip') then queued=false;ClearOwned(transaction);transaction=nil end
     -- Turning Auto-Equip Better Ammo off and on again asks for one more ammo try.
     if (ammoRefused or ammoUnread) and not c.autoAmmo then
@@ -438,8 +451,30 @@ function ns.EquipNow()
     if transaction or not ns.Automating('autoEquip') then return end
     EquipPass()
 end
+H.PLAYER_REGEN_DISABLED=function()
+    local tx=transaction
+    if tx and tx.awaitingBind then
+        tx.combatInterrupted=true
+        ns.Want('PLAYER_REGEN_ENABLED',true)
+    end
+end
 H.PLAYER_REGEN_ENABLED=function()
     ns.Want('PLAYER_REGEN_ENABLED',false)
+    local tx=transaction
+    if tx and tx.combatInterrupted and S.OutsideCombat() then
+        if not A.Acknowledge() then
+            -- Retire only Gear's own pending equip, outside combat. A new bag pass
+            -- revalidates the upgrade and raises a fresh prompt if it still qualifies.
+            transaction=nil
+            if HandFree(tx) then
+                HidePrompt(tx)
+                if type(CancelPendingEquip)=='function' then
+                    S.Call('cancel combat-interrupted equip',CancelPendingEquip,tx.bindSlot or ns.Engine.Inventory(tx.target))
+                end
+                ClearOwned(tx)
+            end
+        end
+    end
     local retry=questRetry;questRetry=nil
     if retry and questOpen and retry.token==questGeneration then Quest(retry.token,retry) end
     -- Auto-equip, bag work and Upgrade Found scans held during combat (review GU5, GU6) run as one bag pass (E23, E27).
@@ -462,7 +497,7 @@ H.ADDON_ACTION_FORBIDDEN=Blocked
 local function ConfirmBind(tx,slot)
     -- The hand holds Gear's item or nothing (the client may hold it as the pending equip); anything else is yours.
     local held=S.Read(GetCursorInfo)
-    if transaction~=tx or tx.generation~=generation or not tx.awaitingBind or bindBlocked or not ns.Char().confirmEquipBinds or
+    if transaction~=tx or tx.generation~=generation or not tx.awaitingBind or tx.combatInterrupted or bindBlocked or not ns.Char().confirmEquipBinds or
         not ns.Automating('autoEquip') or not S.OutsideCombat() or not S.Plain(held) or held~=nil and not CursorIs(tx.link) then return end
     ns.Want('ADDON_ACTION_BLOCKED',true);ns.Want('ADDON_ACTION_FORBIDDEN',true)
     confirming=true;tx.accepted=true
